@@ -45,4 +45,5 @@ locals {
   detection_sql_resource_column_personal_access_token_name = replace(local.detection_sql_columns, "__RESOURCE_SQL__", "user_programmatic_access_name")
   detection_sql_resource_column_user_name = replace(local.detection_sql_columns, "__RESOURCE_SQL__", "concat('https://github.com/', user)")
   detection_sql_resource_column_ssh_key = replace(local.detection_sql_columns, "__RESOURCE_SQL__", "fingerprint")
+  detection_sql_resource_column_email = replace(local.detection_sql_columns, "__RESOURCE_SQL__", "email")
 }

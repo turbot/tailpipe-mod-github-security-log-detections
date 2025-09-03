@@ -8,6 +8,8 @@ benchmark "security_log_detections" {
     benchmark.personal_access_token_detections,
     benchmark.login_detections,
     benchmark.ssh_key_detections,
+    benchmark.account_detections,
+    benchmark.oauth_app_detections,
   ]
 
   tags = merge(local.github_security_log_detections_common_tags, {
