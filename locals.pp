@@ -3,7 +3,7 @@ locals {
   github_security_log_detections_common_tags = {
     category = "Detections"
     plugin   = "github"
-    service  = "GitHub/Organization"
+    service  = "GitHub/Account"
   }
 }
 
