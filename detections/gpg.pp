@@ -1,6 +1,6 @@
 locals {
   gpg_key_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "MFA"
+    folder  = "GPG"
     service = "GitHub/GPG"
   })
 }

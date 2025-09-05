@@ -1,6 +1,6 @@
 locals {
   oauth_app_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "MFA"
+    folder  = "OAuth"
     service = "GitHub/OAuth"
   })
 }

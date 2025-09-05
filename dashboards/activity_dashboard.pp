@@ -4,7 +4,7 @@ dashboard "security_log_activity_dashboard" {
 
   tags = {
     type    = "Dashboard"
-    service = "GitHub/SecurityLog"
+    service = "GitHub/Account"
   }
 
   container {
@@ -46,13 +46,6 @@ dashboard "security_log_activity_dashboard" {
     }
 
     chart {
-      title = "Top 10 Source IPs"
-      query = query.security_log_events_by_source_ip
-      type  = "table"
-      width = 6
-    }
-
-    chart {
       title = "MFA-Related Events"
       query = query.security_log_mfa_event_trends
       type  = "line"
@@ -65,6 +58,28 @@ dashboard "security_log_activity_dashboard" {
       type  = "line"
       width = 6
     }
+
+    chart {
+      title = "OAuth Access Token Lifecycle"
+      query = query.oauth_access_token_lifecycle_chart
+      type  = "line"
+      width = 6
+    }
+
+    chart {
+      title = "Integration Activity (GitHub Security Log)"
+      query = query.security_log_integration_summary
+      type  = "bar"
+      width = 6
+    }
+
+    chart {
+      title = "Events by User Agent"
+      query = query.security_log_events_by_user_agent
+      type  = "bar"
+      width = 12
+    }
+
   }
 }
 
@@ -187,30 +202,6 @@ query "security_log_events_by_actor" {
   }
 }
 
-query "security_log_events_by_source_ip" {
-  title       = "Top 10 Source IPs"
-  description = "List the top 10 source IPs by frequency."
-
-  sql = <<-EOQ
-    select
-      tp_source_ip as "Source IP",
-      count(*) as "Events"
-    from
-      github_security_log
-    where
-      tp_source_ip is not null
-    group by
-      tp_source_ip
-    order by
-      count(*) desc
-    limit 10;
-  EOQ
-
-  tags = {
-    folder = "SecurityLog"
-  }
-}
-
 query "security_log_mfa_event_trends" {
   title       = "MFA Events Over Time"
   description = "Show MFA-related events over time."
@@ -240,19 +231,89 @@ query "security_log_failed_login_trends" {
 
   sql = <<-EOQ
     select
-      date_trunc('day', created_at) as "Day",
+      date_trunc('hour', created_at) as "Hour",
       count(*) as "Failed Logins"
     from
       github_security_log
     where
       action = 'user.failed_login'
     group by
-      1
+     hour
     order by
-      1;
+      hour DESC;
   EOQ
 
   tags = {
     folder = "SecurityLog"
   }
+}
+
+query "oauth_access_token_lifecycle_chart" {
+  title       = "OAuth Access Token Lifecycle"
+  description = "OAuth token lifecycle chart over time"
+
+  sql = <<-EOQ
+    select
+      date_trunc('day', created_at) as date,
+      action,
+      count(*) as event_count
+    from github_security_log
+    where
+      action LIKE 'oauth_access%'
+    group by
+      date, action
+    order by
+      date DESC;
+  EOQ
+
+  tags = {
+    folder = "SecurityLog"
+  }
+}
+
+query "security_log_integration_summary" {
+  title       = "Integration Activity"
+  description = "Summarizes security log events grouped by integration, including total events, unique users, and last activity."
+
+  sql = <<-EOQ
+    select
+      integration,
+      count(*) as total_events,
+      count(distinct user_id) as unique_users,
+      max(created_at) as last_activity
+    from
+      github_security_log
+    where
+      integration IS NOT NULL
+    group by
+      integration
+    order by
+      total_events DESC;
+  EOQ
+
+  tags = {
+    folder = "SecurityLog"
+  }
+}
+
+query "security_log_events_by_user_agent" {
+  title       = "Events by User Agent"
+  description = "Breakdown of security log events by user agent."
+
+  sql = <<-EOQ
+    select
+      user_agent as "User Agent",
+      count(*) as "Events"
+    from
+      github_security_log
+    where
+      user_agent is not null
+    group by
+      user_agent
+    order by
+      count(*) desc
+    limit 10;
+  EOQ
+
+  tags = { folder = "SecurityLog" }
 }

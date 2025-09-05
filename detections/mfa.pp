@@ -1,7 +1,7 @@
 locals {
   mfa_common_tags = merge(local.github_security_log_detections_common_tags, {
     folder  = "MFA"
-    service = "GitHub/PersonalAccessToken"
+    service = "GitHub/MFA"
   })
 }
 
