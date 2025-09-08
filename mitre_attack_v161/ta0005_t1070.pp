@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0005_t1070" {
   title         = "T1070 Indicator Removal"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0005_t1070.md")
+  documentation = file("./mitre_attack_v161/docs/ta0005_t1070.md")
   children = [
     benchmark.mitre_attack_v161_ta0005_t1070_004
   ]
@@ -19,7 +19,7 @@ benchmark "mitre_attack_v161_ta0005_t1070" {
 benchmark "mitre_attack_v161_ta0005_t1070_004" {
   title         = "T1070.004 Indicator Removal: File Deletion"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0005_t1070_004.md")
+  documentation = file("./mitre_attack_v161/docs/ta0005_t1070_004.md")
   children = [
     detection.personal_access_token_deleted
   ]

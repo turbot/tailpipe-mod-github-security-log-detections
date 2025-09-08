@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0005_t1556" {
   title         = "T1556 Modify Authentication Process"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0005_t1556.md")
+  documentation = file("./mitre_attack_v161/docs/ta0005_t1556.md")
   children = [
     benchmark.mitre_attack_v161_ta0005_t1556_004,
   ]
@@ -18,7 +18,7 @@ benchmark "mitre_attack_v161_ta0005_t1556" {
 benchmark "mitre_attack_v161_ta0005_t1556_004" {
   title         = "T1556.004 Modify Authentication Process: Network Device Authentication"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0005_t1556_004.md")
+  documentation = file("./mitre_attack_v161/docs/ta0005_t1556_004.md")
   children = [
     detection.gpg_key_created
   ]

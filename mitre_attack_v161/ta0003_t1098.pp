@@ -7,10 +7,9 @@ locals {
 benchmark "mitre_attack_v161_ta0003_t1098" {
   title         = "T1098 Account Manipulation"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0003_t1098.md")
+  documentation = file("./mitre_attack_v161/docs/ta0003_t1098.md")
   children = [
-    benchmark.mitre_attack_v161_ta0003_t1098_004,
-    benchmark.mitre_attack_v161_ta0003_t1098_001,
+    benchmark.mitre_attack_v161_ta0003_t1098_001
   ]
 
   tags = local.mitre_attack_v161_ta0003_t1098_common_tags
@@ -19,7 +18,7 @@ benchmark "mitre_attack_v161_ta0003_t1098" {
 benchmark "mitre_attack_v161_ta0003_t1098_001" {
   title         = "T1098.001 Account Manipulation: Additional Cloud Credentials"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0003_t1098_001.md")
+  documentation = file("./mitre_attack_v161/docs/ta0003_t1098_001.md")
   children = [
     detection.account_mfa_recovery_code_regenerated,
     detection.account_password_changed,
@@ -29,17 +28,6 @@ benchmark "mitre_attack_v161_ta0003_t1098_001" {
     detection.ssh_key_created,
     detection.ssh_key_deleted,
     detection.personal_access_token_created,
-  ]
-
-  tags = local.mitre_attack_v161_ta0003_t1098_common_tags
-}
-
-benchmark "mitre_attack_v161_ta0003_t1098_004" {
-  title         = "T1098.004 Account Manipulation: SSH Authorized Keys"
-  type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0003_t1098_004.md")
-  children = [
- 
   ]
 
   tags = local.mitre_attack_v161_ta0003_t1098_common_tags

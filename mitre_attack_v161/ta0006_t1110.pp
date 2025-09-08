@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0006_t1110" {
   title         = "T1110 Brute Force"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0006_t1110.md")
+  documentation = file("./mitre_attack_v161/docs/ta0006_t1110.md")
   children = [
     benchmark.mitre_attack_v161_ta0006_t1110_001
   ]
@@ -19,7 +19,7 @@ benchmark "mitre_attack_v161_ta0006_t1110" {
 benchmark "mitre_attack_v161_ta0006_t1110_001" {
   title         = "T1110.001 Brute Force: Password Guessing"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0006_t1110_001.md")
+  documentation = file("./mitre_attack_v161/docs/ta0006_t1110_001.md")
   children = [
     detection.failed_login_attempts
   ]

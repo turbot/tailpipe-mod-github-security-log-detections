@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0001" {
   title         = "TA0001 Initial Access"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0001.md")
+  documentation = file("./mitre_attack_v161/docs/ta0001.md")
   children = [
     benchmark.mitre_attack_v161_ta0001_t1078
   ]

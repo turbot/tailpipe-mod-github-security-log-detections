@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0005" {
   title         = "TA0005 Defense Evasion"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0005.md")
+  documentation = file("./mitre_attack_v161/docs/ta0005.md")
   children = [
     benchmark.mitre_attack_v161_ta0005_t1070,
     benchmark.mitre_attack_v161_ta0005_t1556,

@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0006" {
   title         = "TA0006 Credential Access"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0006.md")
+  documentation = file("./mitre_attack_v161/docs/ta0006.md")
   children = [
     benchmark.mitre_attack_v161_ta0006_t1110
   ]

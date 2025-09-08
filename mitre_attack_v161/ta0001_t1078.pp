@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0001_t1078" {
   title         = "T1078 Valid Accounts"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0001_t1078.md")
+  documentation = file("./mitre_attack_v161/docs/ta0001_t1078.md")
   children = [
     benchmark.mitre_attack_v161_ta0001_t1078_004
   ]
@@ -18,7 +18,7 @@ benchmark "mitre_attack_v161_ta0001_t1078" {
 benchmark "mitre_attack_v161_ta0001_t1078_004" {
   title         = "T1078.004 Valid Accounts: Cloud Accounts"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0001_t1078_004.md")
+  documentation = file("./mitre_attack_v161/docs/ta0001_t1078_004.md")
   children = [
     detection.login_from_unrecognized_device,
     detection.login_with_recovery_code,
