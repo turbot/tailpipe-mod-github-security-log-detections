@@ -23,7 +23,7 @@ benchmark "account_detections" {
 detection "account_password_changed" {
   title           = "Account Password Changed"
   description     = "Detects when the password for a GitHub account is changed. While this may be legitimate account maintenance, an attacker may change the password after compromising an account to establish persistence or lock out the legitimate user."
-  #documentation   = file("./detections/docs/account_password_changed.md")
+  documentation   = file("./detections/docs/account_password_changed.md")
   severity        = "high"
   query           = query.account_password_changed
   display_columns = local.detection_display_columns_user
@@ -49,7 +49,7 @@ query "account_password_changed" {
 detection "account_email_added" {
   title           = "Account Email Added"
   description     = "Detects when a new email address is added to a GitHub account. While this may be legitimate account maintenance, attackers may add their own email addresses to receive password reset links or establish persistence."
-  #documentation   = file("./detections/docs/account_password_changed.md")
+  documentation   = file("./detections/docs/account_password_changed.md")
   severity        = "high"
   query           = query.account_email_added
   display_columns = local.detection_display_columns_user
@@ -75,7 +75,7 @@ query "account_email_added" {
 detection "account_email_removed" {
   title           = "Account Email Removed"
   description     = "Detects when an email address is removed from a GitHub account. While this may be legitimate account maintenance, attackers may remove trusted email addresses to prevent the legitimate user from receiving security alerts or password reset emails, thereby establishing persistence."
-  #documentation   = file("./detections/docs/account_email_removed.md")
+  documentation   = file("./detections/docs/account_email_removed.md")
   severity        = "high"
   query           = query.account_email_removed
   display_columns = local.detection_display_columns_user

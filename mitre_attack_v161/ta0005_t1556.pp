@@ -20,8 +20,7 @@ benchmark "mitre_attack_v161_ta0005_t1556_004" {
   type          = "detection"
   #documentation = file("./mitre_attack_v161/docs/ta0005_t1556_004.md")
   children = [
-    detection.gpg_key_created,
-    detection.gpg_key_deleted,
+    detection.gpg_key_created
   ]
 
   tags = merge(local.mitre_attack_v161_ta0005_t1556_common_tags, {

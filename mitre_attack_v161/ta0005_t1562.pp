@@ -20,8 +20,8 @@ benchmark "mitre_attack_v161_ta0005_t1562_001" {
   type          = "detection"
   #documentation = file("./mitre_attack_v161/docs/ta0005_t1562_001.md")
   children = [
-    detection.mfa_disabled,
-    detection.mfa_factor_removed,
+    detection.account_mfa_disabled,
+    detection.account_mfa_factor_removed
   ]
 
   tags = merge(local.mitre_attack_v161_ta0005_t1562_common_tags, {

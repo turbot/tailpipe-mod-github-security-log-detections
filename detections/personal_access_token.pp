@@ -1,7 +1,7 @@
 locals {
   personal_access_token_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "Personal Access Token"
-    service = "GitHub/PersonalAccessToken"
+    folder  = "Authentication"
+    service = "GitHub/Authentication"
   })
 }
 
@@ -28,7 +28,7 @@ detection "personal_access_token_created" {
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.personal_access_token_common_tags, {
-    mitre_attack_ids = "TA0003:T1078.004"
+    mitre_attack_ids = "TA0003:T1098.001"
   })
 }
 
@@ -50,7 +50,7 @@ query "personal_access_token_created" {
 detection "personal_access_token_deleted" {
   title           = "Personal Access Token Deleted"
   description     = "Detects when a GitHub fine-grained Personal Access Token (PAT) is deleted. This may be legitimate user activity, but attackers may also delete tokens to disrupt automation or evade detection by removing evidence of malicious access."
-  #documentation   = file("./detections/docs/personal_access_token_created.md")
+  documentation   = file("./detections/docs/personal_access_token_deleted.md")
   severity        = "medium"
   query           = query.personal_access_token_deleted
   display_columns = local.detection_display_columns_user

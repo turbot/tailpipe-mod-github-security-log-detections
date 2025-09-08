@@ -21,13 +21,13 @@ benchmark "oauth_app_detections" {
 detection "oauth_app_authorization_created" {
   title           = "OAuth App Authorization Created"
   description     = "Detects when a new OAuth App authorization is created in GitHub. While this may represent a legitimate integration with third-party services, attackers may authorize malicious applications to gain persistent access to repositories, issues, or other organizational data.."
-  #documentation   = file("./detections/docs/oauth_app_authorization_created.md")
+  documentation   = file("./detections/docs/oauth_app_authorization_created.md")
   severity        = "medium"
   query           = query.oauth_app_authorization_created
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.oauth_app_common_tags, {
-    mitre_attack_ids = "TA0003:T1098"
+    mitre_attack_ids = "TA0003:T1098.001"
   })
 }
 

@@ -20,7 +20,7 @@ benchmark "mitre_attack_v161_ta0001_t1078_004" {
   type          = "detection"
   #documentation = file("./mitre_attack_v161/docs/ta0001_t1078_004.md")
   children = [
-    detection.sign_in_from_unrecognized_device,
+    detection.login_from_unrecognized_device,
     detection.login_with_recovery_code,
   ]
 

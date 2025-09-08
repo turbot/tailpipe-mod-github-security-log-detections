@@ -1,7 +1,7 @@
 locals {
   login_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "Login"
-    service = "GitHub/Login"
+    folder  = "Authentication"
+    service = "GitHub/Authentication"
   })
 }
 
@@ -12,7 +12,7 @@ benchmark "login_detections" {
   children = [
     detection.failed_login_attempts,
     detection.login_with_recovery_code,
-    detection.sign_in_from_unrecognized_device,
+    detection.login_from_unrecognized_device
   ]
 
   tags = merge(local.login_common_tags, {
@@ -23,7 +23,7 @@ benchmark "login_detections" {
 detection "failed_login_attempts" {
   title           = "Failed Login Attempts"
   description     = "Detects multiple failed login attempts to a GitHub account. This may indicate brute force or credential stuffing attacks attempting to gain unauthorized access."
-  #documentation   = file("./detections/docs/failed_login_attempts.md")
+  documentation   = file("./detections/docs/failed_login_attempts.md")
   severity        = "high"
   query           = query.failed_login_attempts
   display_columns = local.detection_display_columns_user
@@ -55,7 +55,7 @@ detection "login_with_recovery_code" {
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.login_common_tags, {
-    mitre_attack_ids = "TA0006:T1078.004"
+    mitre_attack_ids = "TA0001:T1078.004"
   })
 }
 
@@ -72,12 +72,12 @@ query "login_with_recovery_code" {
   tags = local.login_common_tags
 }
 
-detection "sign_in_from_unrecognized_device" {
+detection "login_from_unrecognized_device" {
   title           = "Sign-In from Unrecognized Device"
   description     = "Detects when a GitHub account is accessed from a new or unrecognized device. While this may represent a legitimate user action, it can also indicate an attacker attempting to gain access from a previously unseen device."
-  #documentation   = file("./detections/docs/sign_in_from_unrecognized_device.md")
+  documentation   = file("./detections/docs/login_from_unrecognized_device.md")
   severity        = "high"
-  query           = query.sign_in_from_unrecognized_device
+  query           = query.login_from_unrecognized_device
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.login_common_tags, {
@@ -85,14 +85,14 @@ detection "sign_in_from_unrecognized_device" {
   })
 }
 
-query "sign_in_from_unrecognized_device" {
+query "login_from_unrecognized_device" {
   sql = <<-EOQ
     select
       ${local.detection_sql_resource_column_user_name}
     from
       github_security_log
     where
-      action = 'user.sign_in_from_unrecognized_device';
+      action = 'user.login_from_unrecognized_device';
   EOQ
 
   tags = local.login_common_tags

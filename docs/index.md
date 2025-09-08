@@ -6,8 +6,8 @@
 
 The [GitHub Security Log Detections Mod](https://hub.powerpipe.io/mods/turbot/tailpipe-mod-github-security-log-detections) contains pre-built dashboards and detections, which can be used to monitor and analyze activity across your GitHub accounts.
 
-<img src="https://raw.githubusercontent.com/turbot/tailpipe-mod-github-security-log-detections/main/docs/images/github_audit_log_mitre_dashboard.png" width="50%" type="thumbnail"/>
-<img src="https://raw.githubusercontent.com/turbot/tailpipe-mod-github-security-log-detections/main/docs/images/github_audit_log_activity_dashboard.png" width="50%" type="thumbnail"/>
+<img src="https://raw.githubusercontent.com/turbot/tailpipe-mod-github-security-log-detections/main/docs/images/github_security_log_mitre_dashboard.png" width="50%" type="thumbnail"/>
+<img src="https://raw.githubusercontent.com/turbot/tailpipe-mod-github-security-log-detections/main/docs/images/github_security_log_activity_dashboard.png" width="50%" type="thumbnail"/>
 
 ## Documentation
 

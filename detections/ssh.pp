@@ -1,7 +1,7 @@
 locals {
   ssh_key_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "MFA"
-    service = "GitHub/SSH"
+    folder  = "Authentication"
+    service = "GitHub/Authentication"
   })
 }
 
@@ -28,7 +28,7 @@ detection "ssh_key_created" {
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.ssh_key_common_tags, {
-    mitre_attack_ids = "TA0003:T1098"
+    mitre_attack_ids = "TA0003:T1098.001"
   })
 }
 

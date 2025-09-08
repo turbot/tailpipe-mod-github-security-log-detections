@@ -1,7 +1,7 @@
 locals {
   gpg_key_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "GPG"
-    service = "GitHub/GPG"
+    folder  = "Authentication"
+    service = "GitHub/Authentication"
   })
 }
 
@@ -11,7 +11,7 @@ benchmark "gpg_key_detections" {
   type        = "detection"
   children = [
     detection.gpg_key_created,
-    detection.gpg_key_deleted,
+    detection.gpg_key_deleted
   ]
 
   tags = merge(local.gpg_key_common_tags, {
