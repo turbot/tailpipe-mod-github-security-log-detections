@@ -1,6 +1,6 @@
-dashboard "security_log_activity_dashboard" {
+dashboard "activity_dashboard" {
   title         = "GitHub Security Log Activity Dashboard"
-  #documentation = file("./dashboards/docs/security_log_activity_dashboard.md")
+  #documentation = file("./dashboards/docs/activity_dashboard.md")
 
   tags = {
     type    = "Dashboard"
@@ -10,85 +10,68 @@ dashboard "security_log_activity_dashboard" {
   container {
     # Summary metrics
     card {
-      query = query.security_log_total_events
-      width = 2
+      query = query.activity_dashboard_total_events
+      width = 4
     }
 
     card {
-      query = query.security_log_unique_actors
-      width = 2
+      query = query.activity_dashboard_failed_logins
+      width = 4
     }
 
     card {
-      query = query.security_log_failed_logins
-      width = 2
-    }
-
-    card {
-      query = query.security_log_mfa_events
-      width = 2
+      query = query.activity_dashboard_mfa_events
+      width = 4
     }
   }
 
   container {
     chart {
       title = "Events by Action"
-      query = query.security_log_events_by_action
+      query = query.activity_dashboard_events_by_action
       type  = "bar"
       width = 6
     }
 
     chart {
-      title = "Top 10 Actors"
-      query = query.security_log_events_by_actor
-      type  = "table"
-      width = 6
-    }
-
-    chart {
       title = "MFA-Related Events"
-      query = query.security_log_mfa_event_trends
+      query = query.activity_dashboard_mfa_event_trends
       type  = "line"
       width = 6
     }
 
     chart {
       title = "Failed Login Attempts Over Time"
-      query = query.security_log_failed_login_trends
+      query = query.activity_dashboard_failed_login_trends
       type  = "line"
       width = 6
     }
 
     chart {
       title = "OAuth Access Token Lifecycle"
-      query = query.oauth_access_token_lifecycle_chart
+      query = query.activity_dashboard_oauth_access_token_lifecycle_chart
       type  = "line"
       width = 6
     }
 
     chart {
-      title = "Integration Activity (GitHub Security Log)"
-      query = query.security_log_integration_summary
-      type  = "bar"
-      width = 6
-    }
-
-    chart {
       title = "Events by User Agent"
-      query = query.security_log_events_by_user_agent
+      query = query.activity_dashboard_events_by_user_agent
       type  = "bar"
       width = 12
     }
 
+    chart {
+      title = "Integration Activity (GitHub Security Log)"
+      query = query.activity_dashboard_integration_summary
+      type  = "bar"
+      width = 12
+    }
   }
 }
 
-# ----------------------
-# Query definitions
-# ----------------------
-
-query "security_log_total_events" {
-  title       = "Security Log Count"
+query "activity_dashboard_total_events" {
+  title       = "Log Count"
   description = "Count the total security log entries."
 
   sql = <<-EOQ
@@ -99,27 +82,11 @@ query "security_log_total_events" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_unique_actors" {
-  title       = "Unique Actors"
-  description = "Count distinct actors in the security log."
-
-  sql = <<-EOQ
-    select
-      count(distinct actor) as "Unique Actors"
-    from
-      github_security_log;
-  EOQ
-
-  tags = {
-    folder = "SecurityLog"
-  }
-}
-
-query "security_log_failed_logins" {
+query "activity_dashboard_failed_logins" {
   title       = "Failed Login Attempts"
   description = "Count failed login attempts in the last 30 days."
 
@@ -134,11 +101,11 @@ query "security_log_failed_logins" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_mfa_events" {
+query "activity_dashboard_mfa_events" {
   title       = "MFA Events"
   description = "Count MFA-related events (enabled, disabled, factor changes)."
 
@@ -152,11 +119,11 @@ query "security_log_mfa_events" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_events_by_action" {
+query "activity_dashboard_events_by_action" {
   title       = "Events by Action"
   description = "Group security log events by action type."
 
@@ -174,35 +141,11 @@ query "security_log_events_by_action" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_events_by_actor" {
-  title       = "Top 10 Actors"
-  description = "List the top 10 actors by security log activity."
-
-  sql = <<-EOQ
-    select
-      actor as "Actor",
-      count(*) as "Events"
-    from
-      github_security_log
-    where
-      actor is not null
-    group by
-      actor
-    order by
-      count(*) desc
-    limit 10;
-  EOQ
-
-  tags = {
-    folder = "SecurityLog"
-  }
-}
-
-query "security_log_mfa_event_trends" {
+query "activity_dashboard_mfa_event_trends" {
   title       = "MFA Events Over Time"
   description = "Show MFA-related events over time."
 
@@ -221,11 +164,11 @@ query "security_log_mfa_event_trends" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_failed_login_trends" {
+query "activity_dashboard_failed_login_trends" {
   title       = "Failed Login Attempts Over Time"
   description = "Track failed login attempts over time."
 
@@ -244,11 +187,11 @@ query "security_log_failed_login_trends" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "oauth_access_token_lifecycle_chart" {
+query "activity_dashboard_oauth_access_token_lifecycle_chart" {
   title       = "OAuth Access Token Lifecycle"
   description = "OAuth token lifecycle chart over time"
 
@@ -267,11 +210,11 @@ query "oauth_access_token_lifecycle_chart" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_integration_summary" {
+query "activity_dashboard_integration_summary" {
   title       = "Integration Activity"
   description = "Summarizes security log events grouped by integration, including total events, unique users, and last activity."
 
@@ -292,11 +235,11 @@ query "security_log_integration_summary" {
   EOQ
 
   tags = {
-    folder = "SecurityLog"
+    folder = "Account"
   }
 }
 
-query "security_log_events_by_user_agent" {
+query "activity_dashboard_events_by_user_agent" {
   title       = "Events by User Agent"
   description = "Breakdown of security log events by user agent."
 
@@ -315,5 +258,5 @@ query "security_log_events_by_user_agent" {
     limit 10;
   EOQ
 
-  tags = { folder = "SecurityLog" }
+  tags = { folder = "Account" }
 }

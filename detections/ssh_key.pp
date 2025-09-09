@@ -1,7 +1,7 @@
 locals {
   ssh_key_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "Authentication"
-    service = "GitHub/Authentication"
+    folder  = "SSH Key"
+    service = "GitHub/SSH Key"
   })
 }
 
@@ -21,7 +21,7 @@ benchmark "ssh_key_detections" {
 
 detection "ssh_key_created" {
   title           = "SSH Key Created"
-  description     = "Detects when a new SSH key is added to a GitHub account. While commonly used to enable secure repository access, attackers may add their own SSH keys to maintain persistence or unauthorized access."
+  description     = "Detects when a new SSH key was added to a GitHub account. While commonly used to enable secure repository access, attackers may add their own SSH keys to maintain persistence or unauthorized access."
   #documentation   = file("./detections/docs/ssh_key_created.md")
   severity        = "medium"
   query           = query.ssh_key_created
@@ -49,7 +49,7 @@ query "ssh_key_created" {
 
 detection "ssh_key_deleted" {
   title           = "SSH Key Deleted"
-  description     = "Detects when an SSH key is deleted from a GitHub account. While this may be part of normal key rotation, attackers may delete trusted SSH keys to remove legitimate access or evade detection."
+  description     = "Detects when an SSH key was deleted from a GitHub account. While this may be part of normal key rotation, attackers may delete trusted SSH keys to remove legitimate access or evade detection."
   #documentation   = file("./detections/docs/ssh_key_deleted.md")
   severity        = "medium"
   query           = query.ssh_key_deleted

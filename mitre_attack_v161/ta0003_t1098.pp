@@ -20,14 +20,13 @@ benchmark "mitre_attack_v161_ta0003_t1098_001" {
   type          = "detection"
   documentation = file("./mitre_attack_v161/docs/ta0003_t1098_001.md")
   children = [
-    detection.account_mfa_recovery_code_regenerated,
     detection.account_password_changed,
-    detection.account_email_added,
-    detection.account_email_removed,
+    detection.mfa_recovery_code_regenerated,
     detection.oauth_app_authorization_created,
+    detection.oauth_app_authorization_destroyed,
+    detection.personal_access_token_granted,
     detection.ssh_key_created,
-    detection.ssh_key_deleted,
-    detection.personal_access_token_created,
+    detection.ssh_key_deleted
   ]
 
   tags = local.mitre_attack_v161_ta0003_t1098_common_tags

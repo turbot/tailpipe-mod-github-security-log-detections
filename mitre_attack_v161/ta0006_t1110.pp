@@ -21,7 +21,7 @@ benchmark "mitre_attack_v161_ta0006_t1110_001" {
   type          = "detection"
   documentation = file("./mitre_attack_v161/docs/ta0006_t1110_001.md")
   children = [
-    detection.failed_login_attempts
+    detection.login_failed_attempts
   ]
 
   tags = merge(local.mitre_attack_v161_ta0006_t1110_common_tags, {
