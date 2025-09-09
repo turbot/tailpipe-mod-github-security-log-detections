@@ -1,6 +1,6 @@
 dashboard "activity_dashboard" {
   title         = "GitHub Security Log Activity Dashboard"
-  #documentation = file("./dashboards/docs/activity_dashboard.md")
+  documentation = file("./dashboards/docs/activity_dashboard.md")
 
   tags = {
     type    = "Dashboard"

@@ -49,7 +49,7 @@ query "login_failed_attempts" {
 detection "login_with_recovery_code" {
   title           = "Login with Recovery Code"
   description     = "Detects when a GitHub account was accessed using a recovery code. While this may occur when a user loses access to their MFA device, attackers who obtain recovery codes can use them to bypass MFA and gain unauthorized access."
-  #documentation   = file("./detections/docs/login_with_recovery_code.md")
+  documentation   = file("./detections/docs/login_with_recovery_code.md")
   severity        = "high"
   query           = query.login_with_recovery_code
   display_columns = local.detection_display_columns_user

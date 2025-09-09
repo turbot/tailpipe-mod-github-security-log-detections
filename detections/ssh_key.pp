@@ -22,7 +22,7 @@ benchmark "ssh_key_detections" {
 detection "ssh_key_created" {
   title           = "SSH Key Created"
   description     = "Detects when a new SSH key was added to a GitHub account. While commonly used to enable secure repository access, attackers may add their own SSH keys to maintain persistence or unauthorized access."
-  #documentation   = file("./detections/docs/ssh_key_created.md")
+  documentation   = file("./detections/docs/ssh_key_created.md")
   severity        = "medium"
   query           = query.ssh_key_created
   display_columns = local.detection_display_columns_user

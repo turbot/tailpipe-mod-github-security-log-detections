@@ -22,7 +22,7 @@ benchmark "gpg_key_detections" {
 detection "gpg_key_created" {
   title           = "GPG Key Created"
   description     = "Detects when a new GPG key was created in GitHub. While typically used for commit signing, attackers may add their own GPG keys to impersonate trusted developers or evade detection through signed commits."
-  #documentation   = file("./detections/docs/gpg_key_created.md")
+  documentation   = file("./detections/docs/gpg_key_created.md")
   severity        = "medium"
   query           = query.gpg_key_created
   display_columns = local.detection_display_columns_user
@@ -50,7 +50,7 @@ query "gpg_key_created" {
 detection "gpg_key_deleted" {
   title           = "GPG Key Deleted"
   description     = "Detects when a GPG key was deleted from a GitHub account. While this may be legitimate key rotation or cleanup, attackers may delete trusted GPG keys to disable commit verification or evade detection of unauthorized code changes."
-  #documentation   = file("./detections/docs/gpg_key_deleted.md")
+  documentation   = file("./detections/docs/gpg_key_deleted.md")
   severity        = "medium"
   query           = query.gpg_key_deleted
   display_columns = local.detection_display_columns_user
