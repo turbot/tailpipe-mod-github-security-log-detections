@@ -35,7 +35,7 @@ detection "gpg_key_created" {
 query "gpg_key_created" {
   sql = <<-EOQ
     select
-      ${local.detection_sql_resource_column_ssh_key}
+      ${local.detection_sql_resource_column_user_name}
     from
       github_security_log
     where
@@ -63,7 +63,7 @@ detection "gpg_key_deleted" {
 query "gpg_key_deleted" {
   sql = <<-EOQ
     select
-      ${local.detection_sql_resource_column_ssh_key}
+      ${local.detection_sql_resource_column_user_name}
     from
       github_security_log
     where
