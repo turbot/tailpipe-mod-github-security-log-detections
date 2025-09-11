@@ -29,5 +29,7 @@ benchmark "mitre_attack_v161_ta0003_t1098_001" {
     detection.ssh_key_deleted
   ]
 
-  tags = local.mitre_attack_v161_ta0003_t1098_common_tags
+  tags = merge(local.mitre_attack_v161_ta0003_t1098_common_tags, {
+    mitre_attack_technique_id = "T1098.001"
+  })
 }

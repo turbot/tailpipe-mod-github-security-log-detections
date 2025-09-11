@@ -21,7 +21,7 @@ benchmark "mitre_attack_v161_ta0001_t1078_004" {
   documentation = file("./mitre_attack_v161/docs/ta0001_t1078_004.md")
   children = [
     detection.login_from_unrecognized_device,
-    detection.login_with_recovery_code,
+    detection.login_with_recovery_code
   ]
 
   tags = merge(local.mitre_attack_v161_ta0001_t1078_common_tags, {

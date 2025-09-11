@@ -9,7 +9,7 @@ benchmark "mitre_attack_v161_ta0005_t1556" {
   type          = "detection"
   documentation = file("./mitre_attack_v161/docs/ta0005_t1556.md")
   children = [
-    benchmark.mitre_attack_v161_ta0005_t1556_004,
+    benchmark.mitre_attack_v161_ta0005_t1556_004
   ]
 
   tags = local.mitre_attack_v161_ta0005_t1556_common_tags
