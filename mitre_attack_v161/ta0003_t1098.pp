@@ -24,7 +24,7 @@ benchmark "mitre_attack_v161_ta0003_t1098_001" {
     detection.mfa_recovery_code_regenerated,
     detection.oauth_app_authorization_created,
     detection.oauth_app_authorization_destroyed,
-    detection.personal_access_token_granted,
+    detection.personal_access_token_access_granted,
     detection.ssh_key_created,
     detection.ssh_key_deleted
   ]

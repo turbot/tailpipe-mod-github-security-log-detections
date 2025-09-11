@@ -1,19 +1,20 @@
 locals {
-  oauth_app_common_tags = merge(local.github_security_log_detections_common_tags, {
-    folder  = "OAuth"
-    service = "GitHub/OAuth"
+  access_token_common_tags = merge(local.github_security_log_detections_common_tags, {
+    folder  = "Access Token"
+    service = "GitHub/AccessToken"
   })
 }
 
-benchmark "oauth_app_detections" {
-  title       = "OAuth App Detections"
-  description = "This detection benchmark contains recommendations related to GitHub OAuth apps."
+benchmark "access_token_detections" {
+  title       = "Access Token Detections"
+  description = "This detection benchmark contains recommendations related to GitHub OAuth access token events, focusing on authorization creation and deletion to identify potential persistence, misuse, or unauthorized removal of application access."
   type        = "detection"
   children = [
-    detection.oauth_app_authorization_created
+    detection.oauth_app_authorization_created,
+    detection.oauth_app_authorization_destroyed
   ]
 
-  tags = merge(local.oauth_app_common_tags, {
+  tags = merge(local.access_token_common_tags, {
     type = "Benchmark"
   })
 }
@@ -26,7 +27,7 @@ detection "oauth_app_authorization_created" {
   query           = query.oauth_app_authorization_created
   display_columns = local.detection_display_columns_user
 
-  tags = merge(local.oauth_app_common_tags, {
+  tags = merge(local.access_token_common_tags, {
     mitre_attack_ids = "TA0003:T1098.001"
   })
 }
@@ -43,7 +44,7 @@ query "oauth_app_authorization_created" {
       tp_timestamp desc;
   EOQ
 
-  tags = local.oauth_app_common_tags
+  tags = local.access_token_common_tags
 }
 
 detection "oauth_app_authorization_destroyed" {
@@ -54,7 +55,7 @@ detection "oauth_app_authorization_destroyed" {
   query           = query.oauth_app_authorization_destroyed
   display_columns = local.detection_display_columns_user
 
-  tags = merge(local.oauth_app_common_tags, {
+  tags = merge(local.access_token_common_tags, {
     mitre_attack_ids = "TA0003:T1098.001"
   })
 }
@@ -71,5 +72,5 @@ query "oauth_app_authorization_destroyed" {
       tp_timestamp desc;
   EOQ
 
-  tags = local.oauth_app_common_tags
+  tags = local.access_token_common_tags
 }

@@ -7,7 +7,7 @@ locals {
 
 benchmark "gpg_key_detections" {
   title       = "GPG Key Detections"
-  description = "This detection benchmark contains recommendations related to GitHub fine-grained personal access tokens."
+  description = "This detection benchmark contains recommendations related to GitHub GPG key events, focusing on key creation and deletion to identify potential impersonation, tampering, or unauthorized removal of trusted signing keys."
   type        = "detection"
   children = [
     detection.gpg_key_created,

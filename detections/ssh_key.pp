@@ -7,11 +7,11 @@ locals {
 
 benchmark "ssh_key_detections" {
   title       = "SSH Key Detections"
-  description = "This detection benchmark contains recommendations related to GitHub fine-grained personal access tokens."
+  description = "This detection benchmark contains recommendations related to GitHub SSH key events, focusing on key creation and deletion to identify potential persistence, impersonation, or unauthorized removal of SSH keys."
   type        = "detection"
   children = [
     detection.ssh_key_created,
-    detection.ssh_key_deleted,
+    detection.ssh_key_deleted
   ]
 
   tags = merge(local.ssh_key_common_tags, {

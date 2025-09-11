@@ -3,11 +3,10 @@ benchmark "security_log_detections" {
   description = "This detection benchmark contains recommendations when scanning security logs."
   type        = "detection"
   children = [
+    benchmark.access_token_detections,
     benchmark.account_detections,
+    benchmark.authentication_detections,
     benchmark.gpg_key_detections,
-    benchmark.login_detections,
-    benchmark.mfa_detections,
-    benchmark.oauth_app_detections,
     benchmark.personal_access_token_detections,
     benchmark.ssh_key_detections
   ]

@@ -7,7 +7,7 @@ locals {
 
 benchmark "account_detections" {
   title       = "Account Detections"
-  description = "This detection benchmark contains recommendations related to GitHub Account."
+  description = "This detection benchmark contains recommendations related to GitHub account events, focusing on password changes and other account modifications to identify potential compromise, persistence, or unauthorized access."
   type        = "detection"
   children = [
     detection.account_password_changed
