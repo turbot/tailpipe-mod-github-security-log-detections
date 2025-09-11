@@ -15,7 +15,6 @@ benchmark "mitre_attack_v161_ta0006_t1110" {
   tags = local.mitre_attack_v161_ta0006_t1110_common_tags
 }
 
-
 benchmark "mitre_attack_v161_ta0006_t1110_001" {
   title         = "T1110.001 Brute Force: Password Guessing"
   type          = "detection"

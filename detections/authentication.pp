@@ -110,7 +110,7 @@ detection "mfa_disabled" {
   display_columns = local.detection_display_columns_user
 
   tags = merge(local.authentication_common_tags, {
-    mitre_attack_ids = "TA0006:T1078.004"
+    mitre_attack_ids = "TA0005:T1562.001"
   })
 }
 
