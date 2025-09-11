@@ -66,7 +66,7 @@ powerpipe benchmark list
 Run a benchmark:
 
 ```sh
-powerpipe benchmark run github_security_security_detections.benchmark.mitre_attack_v161
+powerpipe benchmark run github_security_log_detections.benchmark.mitre_attack_v161
 ```
 
 Different output formats are also available, for more information please see

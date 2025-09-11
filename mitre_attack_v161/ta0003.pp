@@ -7,7 +7,7 @@ locals {
 benchmark "mitre_attack_v161_ta0003" {
   title         = "TA0003 Persistence"
   type          = "detection"
-  #documentation = file("./mitre_attack_v161/docs/ta0003.md")
+  documentation = file("./mitre_attack_v161/docs/ta0003.md")
   children = [
     benchmark.mitre_attack_v161_ta0003_t1098
   ]

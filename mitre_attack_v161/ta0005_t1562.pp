@@ -25,6 +25,6 @@ benchmark "mitre_attack_v161_ta0005_t1562_001" {
   ]
 
   tags = merge(local.mitre_attack_v161_ta0005_t1562_common_tags, {
-    mitre_attack_technique_id = "T1562.002"
+    mitre_attack_technique_id = "T1562.001"
   })
 }

@@ -181,9 +181,9 @@ query "activity_dashboard_failed_login_trends" {
     where
       action = 'user.failed_login'
     group by
-     hour
+     "Hour"
     order by
-      hour DESC;
+      "Hour" DESC;
   EOQ
 
   tags = {

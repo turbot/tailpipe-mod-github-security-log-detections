@@ -132,7 +132,7 @@ query "mfa_disabled" {
 detection "mfa_method_removed" {
   title           = "MFA Factor Removed"
   description     = "Detects when a user removes a registered MFA factor (e.g., TOTP app, SMS number, or hardware security key) from their GitHub account. This may indicate an attacker attempting to weaken account protections or maintain persistent access with reduced detection risk."
-   documentation   = file("./detections/docs/mfa_method_removed.md")
+  documentation   = file("./detections/docs/mfa_method_removed.md")
   severity        = "medium"
   query           = query.mfa_method_removed
   display_columns = local.detection_display_columns_user

@@ -50,7 +50,7 @@ query "ssh_key_created" {
 detection "ssh_key_deleted" {
   title           = "SSH Key Deleted"
   description     = "Detects when an SSH key was deleted from a GitHub account. While this may be part of normal key rotation, attackers may delete trusted SSH keys to remove legitimate access or evade detection."
-  #documentation   = file("./detections/docs/ssh_key_deleted.md")
+  documentation   = file("./detections/docs/ssh_key_deleted.md")
   severity        = "medium"
   query           = query.ssh_key_deleted
   display_columns = local.detection_display_columns_user
