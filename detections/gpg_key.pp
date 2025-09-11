@@ -67,7 +67,7 @@ query "gpg_key_deleted" {
     from
       github_security_log
     where
-      action  = 'gpg_key.destroy'
+      action = 'gpg_key.destroy'
     order by
       tp_timestamp desc;
   EOQ

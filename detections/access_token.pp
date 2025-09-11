@@ -21,7 +21,7 @@ benchmark "access_token_detections" {
 
 detection "oauth_app_authorization_created" {
   title           = "OAuth App Authorization Created"
-  description     = "Detects when a new OAuth App authorization was created in GitHub. While this may represent a legitimate integration with third-party services, attackers may authorize malicious applications to gain persistent access to repositories, issues, or other organizational data.."
+  description     = "Detects when a new OAuth App authorization was created in GitHub. While this may represent a legitimate integration with third-party services, attackers may authorize malicious applications to gain persistent access to repositories, issues, or other organizational data."
   documentation   = file("./detections/docs/oauth_app_authorization_created.md")
   severity        = "medium"
   query           = query.oauth_app_authorization_created

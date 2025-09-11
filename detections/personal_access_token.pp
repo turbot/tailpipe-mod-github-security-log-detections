@@ -19,7 +19,7 @@ benchmark "personal_access_token_detections" {
 }
 
 detection "personal_access_token_access_granted" {
-  title           = "Personal Access Token Granted"
+  title           = "Personal Access Token Access Granted"
   description     = "Detect when a GitHub fine-grained personal access token (PAT) was granted access, potentially granting access to repositories, actions, or APIs."
   documentation   = file("./detections/docs/personal_access_token_access_granted.md")
   severity        = "medium"

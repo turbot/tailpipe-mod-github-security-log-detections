@@ -67,7 +67,7 @@ query "ssh_key_deleted" {
     from
       github_security_log
     where
-      action  = 'public_key.delete'
+      action = 'public_key.delete'
     order by
       tp_timestamp desc;
   EOQ
