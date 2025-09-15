@@ -18,11 +18,6 @@ dashboard "activity_dashboard" {
       query = query.activity_dashboard_failed_logins
       width = 2
     }
-
-    card {
-      query = query.activity_dashboard_mfa_events
-      width = 2
-    }
   }
 
   container {
@@ -35,7 +30,7 @@ dashboard "activity_dashboard" {
 
     chart {
       title = "MFA Activity"
-      query = query.activity_dashboard_mfa_event_trends
+      query = query.activity_dashboard_mfa_activity
       type  = "column"
       width = 6
     }
@@ -74,7 +69,7 @@ query "activity_dashboard_total_events" {
 
 query "activity_dashboard_failed_logins" {
   title       = "Failed Login Attempts"
-  description = "Count failed login attempts in the last 30 days."
+  description = "Count failed login attempts."
 
   sql = <<-EOQ
     select
@@ -83,24 +78,6 @@ query "activity_dashboard_failed_logins" {
       github_security_log
     where
       action = 'user.failed_login';
-  EOQ
-
-  tags = {
-    folder = "Account"
-  }
-}
-
-query "activity_dashboard_mfa_events" {
-  title       = "MFA Events"
-  description = "Count MFA-related events (enabled, disabled, factor changes)."
-
-  sql = <<-EOQ
-    select
-      count(*) as "MFA Events"
-    from
-      github_security_log
-    where
-      action like 'two_factor_authentication.%';
   EOQ
 
   tags = {
@@ -130,9 +107,9 @@ query "activity_dashboard_events_by_action" {
   }
 }
 
-query "activity_dashboard_mfa_event_trends" {
-  title       = "MFA Events Over Time"
-  description = "Show MFA-related events over time."
+query "activity_dashboard_mfa_activity" {
+  title       = "MFA Activity"
+  description = "Show MFA activities over time."
 
   sql = <<-EOQ
     select
