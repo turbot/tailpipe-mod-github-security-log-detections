@@ -43,7 +43,9 @@ query "login_failed_attempts" {
     from
       github_security_log
     where
-      action = 'user.failed_login';
+      action = 'user.failed_login'
+    order by
+      tp_timestamp desc;
   EOQ
 
   tags = local.authentication_common_tags
@@ -69,7 +71,9 @@ query "login_with_recovery_code" {
     from
       github_security_log
     where
-      action = 'user.two_factor_recover';
+      action = 'user.two_factor_recover'
+    order by
+      tp_timestamp desc;
   EOQ
 
   tags = local.authentication_common_tags
@@ -95,7 +99,9 @@ query "login_from_unrecognized_device" {
     from
       github_security_log
     where
-      action = 'user.login_from_unrecognized_device';
+      action = 'user.login_from_unrecognized_device'
+    order by
+      tp_timestamp desc;
   EOQ
 
   tags = local.authentication_common_tags

@@ -11,32 +11,32 @@ dashboard "activity_dashboard" {
     # Summary metrics
     card {
       query = query.activity_dashboard_total_events
-      width = 4
+      width = 2
     }
 
     card {
       query = query.activity_dashboard_failed_logins
-      width = 4
+      width = 2
     }
 
     card {
       query = query.activity_dashboard_mfa_events
-      width = 4
+      width = 2
     }
   }
 
   container {
     chart {
-      title = "Events by Action"
+      title = "Top 10 Events by Action"
       query = query.activity_dashboard_events_by_action
-      type  = "bar"
+      type  = "column"
       width = 6
     }
 
     chart {
-      title = "MFA-Related Events"
+      title = "MFA Activity"
       query = query.activity_dashboard_mfa_event_trends
-      type  = "line"
+      type  = "column"
       width = 6
     }
 
@@ -48,24 +48,10 @@ dashboard "activity_dashboard" {
     }
 
     chart {
-      title = "OAuth Access Token Lifecycle"
-      query = query.activity_dashboard_oauth_access_token_lifecycle_chart
-      type  = "line"
-      width = 6
-    }
-
-    chart {
-      title = "Events by User Agent"
-      query = query.activity_dashboard_events_by_user_agent
-      type  = "bar"
-      width = 12
-    }
-
-    chart {
-      title = "Integration Activity (GitHub Security Log)"
+      title = "Integration Activity"
       query = query.activity_dashboard_integration_summary
-      type  = "bar"
-      width = 12
+      type  = "column"
+      width = 6
     }
   }
 }
@@ -96,8 +82,7 @@ query "activity_dashboard_failed_logins" {
     from
       github_security_log
     where
-      action = 'user.failed_login'
-      and created_at > (now()::timestamp - INTERVAL 30 DAY);
+      action = 'user.failed_login';
   EOQ
 
   tags = {
@@ -124,7 +109,7 @@ query "activity_dashboard_mfa_events" {
 }
 
 query "activity_dashboard_events_by_action" {
-  title       = "Events by Action"
+  title       = "Top 10 Events by Action"
   description = "Group security log events by action type."
 
   sql = <<-EOQ
@@ -136,8 +121,8 @@ query "activity_dashboard_events_by_action" {
     group by
       action
     order by
-      count(*) desc
-    limit 15;
+      "Events" desc
+    limit 10;
   EOQ
 
   tags = {
@@ -151,16 +136,16 @@ query "activity_dashboard_mfa_event_trends" {
 
   sql = <<-EOQ
     select
-      date_trunc('day', created_at) as "Day",
-      count(*) as "MFA Events"
+      action,
+      count(*) as total_events
     from
       github_security_log
     where
       action like 'two_factor_authentication.%'
     group by
-      1
+      action
     order by
-      1;
+      total_events desc;
   EOQ
 
   tags = {
@@ -191,29 +176,6 @@ query "activity_dashboard_failed_login_trends" {
   }
 }
 
-query "activity_dashboard_oauth_access_token_lifecycle_chart" {
-  title       = "OAuth Access Token Lifecycle"
-  description = "OAuth token lifecycle chart over time"
-
-  sql = <<-EOQ
-    select
-      date_trunc('day', created_at) as date,
-      action,
-      count(*) as event_count
-    from github_security_log
-    where
-      action LIKE 'oauth_access%'
-    group by
-      date, action
-    order by
-      date DESC;
-  EOQ
-
-  tags = {
-    folder = "Account"
-  }
-}
-
 query "activity_dashboard_integration_summary" {
   title       = "Integration Activity"
   description = "Summarizes security log events grouped by integration, including total events, unique users, and last activity."
@@ -221,9 +183,7 @@ query "activity_dashboard_integration_summary" {
   sql = <<-EOQ
     select
       integration,
-      count(*) as total_events,
-      count(distinct user_id) as unique_users,
-      max(created_at) as last_activity
+      count(*) as total_events
     from
       github_security_log
     where
@@ -237,26 +197,4 @@ query "activity_dashboard_integration_summary" {
   tags = {
     folder = "Account"
   }
-}
-
-query "activity_dashboard_events_by_user_agent" {
-  title       = "Events by User Agent"
-  description = "Breakdown of security log events by user agent."
-
-  sql = <<-EOQ
-    select
-      user_agent as "User Agent",
-      count(*) as "Events"
-    from
-      github_security_log
-    where
-      user_agent is not null
-    group by
-      user_agent
-    order by
-      count(*) desc
-    limit 10;
-  EOQ
-
-  tags = { folder = "Account" }
 }

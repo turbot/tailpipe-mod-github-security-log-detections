@@ -38,7 +38,9 @@ query "account_password_changed" {
     from
       github_security_log
     where
-      action = 'user.change_password';
+      action = 'user.change_password'
+    order by
+      tp_timestamp desc;
   EOQ
 
   tags = local.account_common_tags

@@ -11,7 +11,6 @@ locals {
   # Local internal variables to build the SQL select clause for common
   # dimensions. Do not edit directly.
 
-  # TODO: Add another local to split repo vs. org column set
   detection_sql_columns = <<-EOQ
   tp_timestamp as timestamp,
   action as operation,
@@ -19,9 +18,6 @@ locals {
   actor,
   tp_source_ip as source_ip,
   tp_id as source_id,
-  user_id,
-  user,
-  created_at,
   *
   exclude (actor, timestamp)
   EOQ
@@ -33,8 +29,6 @@ locals {
     "resource",
     "actor",
     "source_ip",
-    "user",
-    "user_id",
     "source_id"
   ]
 }
